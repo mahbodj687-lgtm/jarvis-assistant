@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="J.A.R.V.I.S personal assistant prototype">
+<link rel="manifest" href="manifest.json">
+<title>J.A.R.V.I.S</title>
+<style>
+:root{--bg:#061321;--panel:#0b2034;--panel2:#102b43;--cyan:#62d8ff;--blue:#278ed0;--text:#e5f7ff;--muted:#91b8cc;--line:#1c4968}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 15%,#103452 0,#07192a 42%,#040c16 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:16px 14px 28px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 2px 15px}
+.brand{font:700 20px Arial,sans-serif;letter-spacing:3px;color:var(--cyan);text-shadow:0 0 14px #249edc}
+.status{font-size:11px;color:#8cf0c0;border:1px solid #286c61;border-radius:20px;padding:6px 10px}
+.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#65e8a9;margin-left:7px;box-shadow:0 0 8px #65e8a9}
+.hero{text-align:center;padding:22px 0 15px}
+.orb-wrap{width:190px;height:190px;margin:0 auto 15px;position:relative;display:grid;place-items:center}
+.orb{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#b5f2ff 0 5%,#39b9f1 9%,#12659d 34%,#082b4a 62%,transparent 70%);box-shadow:0 0 22px #24a9ee,0 0 55px #12649c,inset 0 0 20px #74dfff;animation:pulse 3s ease-in-out infinite}
+.ring{position:absolute;border:1px solid #39bdf0;border-radius:50%;inset:10px;opacity:.8;animation:spin 16s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#a5edff;box-shadow:0 0 12px #61d9ff;top:17px;left:28px}
+.ring:after{top:auto;left:auto;bottom:15px;right:25px}
+.ring.two{inset:0;border-style:dashed;opacity:.45;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.25)}}
+h1{font:600 23px Arial,sans-serif;letter-spacing:2px;color:#d9f5ff;margin:8px 0}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.tile{background:linear-gradient(145deg,#102b43,#091b2d);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:right;min-height:76px}
+.tile b{display:block;color:#c8efff;font-size:13px;margin-bottom:6px}.tile span{color:var(--muted);font-size:11px}
+.symbol{color:var(--cyan);font-size:19px;float:left}
+.panel{background:rgba(8,27,45,.92);border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:12px}
+.panel-title{font-size:13px;color:var(--cyan);margin:0 0 11px}
+.chat{height:170px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:90%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.8}
+.bot{background:#102e48;border:1px solid #1c5275;align-self:flex-start}.user{background:#164b70;align-self:flex-end}
+.controls{display:flex;gap:8px;margin-top:10px}
+input{min-width:0;flex:1;background:#061726;border:1px solid #245474;border-radius:10px;padding:12px;color:white;font:14px Tahoma;outline:none}
+button{border:1px solid #287eaa;background:linear-gradient(135deg,#14618e,#0b3557);color:white;border-radius:10px;padding:0 14px;font:13px Tahoma;cursor:pointer;min-height:42px}
+button:active{filter:brightness(1.35)}button:disabled{opacity:.5}
+.mic{width:100%;margin-top:9px;min-height:43px}
+.note{font-size:11px;color:#86aabd;line-height:1.8;margin:12px 2px}
+footer{text-align:center;color:#547d96;font:10px Arial,sans-serif;letter-spacing:2px;padding:20px 0 4px}
+@media(min-width:600px){.app{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">J.A.R.V.I.S</div><div class="status">INTERFACE READY</div></header>
+<section class="hero">
+ <div class="orb-wrap"><div class="ring two"></div><div class="ring"></div><div class="orb"></div></div>
+ <h1>سلام مهبد</h1><p class="sub">سامانه رابط شخصی جارویس آماده است</p>
+</section>
+<section class="grid">
+ <div class="tile"><span class="symbol">◉</span><b>هسته هوشمند</b><span>در انتظار اتصال به هوش مصنوعی</span></div>
+ <div class="tile"><span class="symbol">⌁</span><b>فرمان صوتی</b><span id="voiceState">بررسی قابلیت مرورگر</span></div>
+ <div class="tile"><span class="symbol">▤</span><b>حافظه</b><span>نسخه آزمایشی محلی</span></div>
+ <div class="tile"><span class="symbol">⌘</span><b>کنترل دستگاه</b><span>دسترسی‌ها هنوز متصل نیستند</span></div>
+</section>
+<section class="panel">
+ <p class="panel-title">ارتباط با J.A.R.V.I.S</p>
+ <div class="chat" id="chat" aria-live="polite">
+  <div class="msg bot">سلام مهبد. رابط اولیه من اجرا شده است. برای پاسخ هوشمند باید در مرحله بعد، سرویس هوش مصنوعی را امن و متصل کنیم.</div>
+ </div>
+ <form class="controls" id="form"><input id="prompt" autocomplete="off" placeholder="پیامت را بنویس..." aria-label="پیام"><button type="submit">ارسال</button></form>
+ <button class="mic" id="mic" type="button">🎙 شروع فرمان صوتی</button>
+</section>
+<p class="note">این نسخه، نمونه اولیه رابط کاربری است. هنوز به مدل هوش مصنوعی، حافظه ابری یا تنظیمات سیستم متصل نیست و هیچ دسترسی پنهانی به برنامه‌ها ندارد.</p>
+<footer>PERSONAL ASSISTANT · PROTOTYPE 0.1</footer>
+</div>
+<script>
+const chat=document.getElementById('chat'), form=document.getElementById('form'), input=document.getElementById('prompt');
+function add(text,kind){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+form.addEventListener('submit',e=>{e.preventDefault();const v=input.value.trim();if(!v)return;add(v,'user');input.value='';add('پیامت در رابط ثبت شد. اتصال مغز هوش مصنوعی در مرحله بعدی پروژه انجام می‌شود.','bot')});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById('mic');
+if(SR){document.getElementById('voiceState').textContent='پشتیبانی اولیه مرورگر شناسایی شد';mic.addEventListener('click',()=>{const r=new SR();r.lang='fa-IR';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;};r.onerror=()=>add('تشخیص گفتار در این مرورگر در دسترس نبود.','bot');r.start()})}
+else{document.getElementById('voiceState').textContent='در این مرورگر پشتیبانی نشد';mic.disabled=true;mic.textContent='فرمان صوتی در این مرورگر پشتیبانی نمی‌شود'}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
